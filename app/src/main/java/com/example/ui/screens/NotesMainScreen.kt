@@ -563,7 +563,7 @@ fun NoteEditorScreen(
     var showColorPicker by remember { mutableStateOf(false) }
 
     val isDark = isSystemInDarkTheme()
-    val basePaletteColor = NoteColors.list[selectedColorIndex]
+    val basePaletteColor = NoteColors.list.getOrElse(selectedColorIndex) { NoteColors.list[0] }
     val activeBgColor = if (isDark) basePaletteColor.darkColor else basePaletteColor.lightColor
     
     val animatedBgColor by animateColorAsState(
@@ -592,6 +592,9 @@ fun NoteEditorScreen(
         }
         onBack()
     }
+
+    // Capture standard system back buttons or gestures to perform saving automatically
+    androidx.activity.compose.BackHandler(onBack = saveAndLeave)
 
     Scaffold(
         topBar = {
