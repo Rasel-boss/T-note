@@ -1,0 +1,6 @@
+{
+  "name": "Notes",
+  "description": "A beautiful, modern, and persistent note taking application built with Room and Jetpack Compose.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
